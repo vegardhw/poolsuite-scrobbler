@@ -6,7 +6,7 @@ The API key and shared secret in `background.js` are Web Scrobbler's public cred
 
 ## Stored data
 
-Kept in the browser's extension storage (`storage.sync`):
+Kept in the browser's extension storage (`storage.local`):
 
 - the Last.fm session key
 - the Last.fm username

@@ -57,7 +57,7 @@ class PoolsuiteFmScrobbler {
    */
   async loadUserSession() {
     try {
-      const result = await browser.storage.sync.get([
+      const result = await browser.storage.local.get([
         'lastfm_session_key',
         'lastfm_username'
       ]);
@@ -422,7 +422,7 @@ class PoolsuiteFmScrobbler {
       const authUrl = `https://www.last.fm/api/auth/?api_key=${this.config.apiKey}&token=${token}`;
       
       // Store the token for later session exchange
-      await browser.storage.sync.set({ 'lastfm_temp_token': token });
+      await browser.storage.local.set({ 'lastfm_temp_token': token });
       
       console.log('[Login] Opening Last.fm auth URL:', authUrl);
       
@@ -449,7 +449,7 @@ class PoolsuiteFmScrobbler {
       console.log('[Login] Completing login with token exchange...');
       
       // Get the stored token
-      const result = await browser.storage.sync.get(['lastfm_temp_token']);
+      const result = await browser.storage.local.get(['lastfm_temp_token']);
       const token = result.lastfm_temp_token;
       
       console.log('[Login] Retrieved token from storage:', token);
@@ -495,7 +495,7 @@ class PoolsuiteFmScrobbler {
         sessionKey: this.sessionKey ? '***' + this.sessionKey.slice(-4) : null
       });
       
-      await browser.storage.sync.set({
+      await browser.storage.local.set({
         'lastfm_session_key': this.sessionKey,
         'lastfm_username': this.username
       });
@@ -503,7 +503,7 @@ class PoolsuiteFmScrobbler {
       console.log('[Login] Session saved to storage successfully');
       
       // Clean up temp token
-      await browser.storage.sync.remove(['lastfm_temp_token']);
+      await browser.storage.local.remove(['lastfm_temp_token']);
       
       console.log('[Login] Successfully logged in as:', this.username);
       return { username: this.username, sessionKey: this.sessionKey };
@@ -520,7 +520,7 @@ class PoolsuiteFmScrobbler {
   async logoutUser() {
     try {
       // Clear storage
-      await browser.storage.sync.remove([
+      await browser.storage.local.remove([
         'lastfm_session_key',
         'lastfm_username'
       ]);

@@ -17,7 +17,7 @@ Three isolated contexts that communicate only through `browser.runtime.sendMessa
 - `background.js` (non-persistent event page): handles the message `action`s `scrobble`, `nowPlaying`/`updateNowPlaying`, `startLogin`, `completeLogin`, `logout`, `getLoginStatus`. It talks to the Last.fm API, signs requests (sorted params concatenated + shared secret, MD5, excluding `format`/`callback`), and stores the session. The MD5 is a hand-written implementation inside the class, because no libraries are used.
 - `options.html` / `options.js`: login UI; sends the actions above to the background. Login is Last.fm's token flow in two steps: `startLogin` (get token, open auth page) then `completeLogin` (exchange token for a session).
 
-Auth state lives in `browser.storage.sync` (`lastfm_temp_token`, plus session/username keys set in `completeUserLogin`). Handlers return `{ success, result | error }`; keep that shape when adding actions.
+Auth state lives in `browser.storage.local` (`lastfm_temp_token`, plus session/username keys set in `completeUserLogin`). Handlers return `{ success, result | error }`; keep that shape when adding actions.
 
 The API key and shared secret are Web Scrobbler's public credentials (see `GET_API_CREDENTIALS.md`, `SECURITY.md`); don't add other secrets.
 
