@@ -28,10 +28,6 @@
             gap: 10px;
         }
         
-        .music-icon {
-            font-size: 28px;
-        }
-        
         .section {
             margin: 25px 0;
             padding: 20px;
@@ -163,21 +159,19 @@
 <body>
     <div class="container">
         <h1>
-            <span class="music-icon">🎵</span>
             Poolsuite Scrobbler
         </h1>
         
         <div class="app-info">
             <h4>About This Extension</h4>
             <p class="info-text">
-                This extension automatically scrobbles tracks you listen to on Poolsuite.net to your Last.fm profile. 
-                Simply login with your Last.fm account and enjoy automatic scrobbling while you listen!
+                Scrobbles tracks you play on Poolsuite.net to your Last.fm profile.
             </p>
         </div>
         
         <!-- Login Status Section -->
         <div class="section">
-            <h3>🔐 Last.fm Account</h3>
+            <h3>Last.fm Account</h3>
             
             <div id="loginStatus" class="login-status logged-out">
                 <div>Status: Not logged in</div>
@@ -203,13 +197,13 @@
                 <strong>Complete your login:</strong><br>
                 1. Authorize the extension on the Last.fm page that just opened<br>
                 2. Come back here and click "Complete Login"<br>
-                3. Start scrobbling! 🎉
+                3. Play something on Poolsuite.net
             </div>
         </div>
         
         <!-- Scrobbling Status -->
         <div class="section">
-            <h3>📊 Scrobbling Status</h3>
+            <h3>Scrobbling Status</h3>
             <div id="scrobblingStatus" class="info-text">
                 Login first to enable scrobbling
             </div>

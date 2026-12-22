@@ -63,37 +63,48 @@ function updateUIForLoginStatus(isLoggedIn, username = null) {
     if (isLoggedIn && username) {
         // User is logged in
         loginStatus.className = 'login-status logged-in';
-        loginStatus.innerHTML = `
-            <div>✅ Logged in as <span class="username">${username}</span></div>
-            <div class="info-text">Ready to scrobble tracks from Poolsuite.net!</div>
-        `;
+        const loggedInLine = document.createElement('div');
+        loggedInLine.append('Logged in as ');
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'username';
+        nameSpan.textContent = username;
+        loggedInLine.append(nameSpan);
+        const readyLine = document.createElement('div');
+        readyLine.className = 'info-text';
+        readyLine.textContent = 'Ready to scrobble tracks from Poolsuite.net.';
+        loginStatus.replaceChildren(loggedInLine, readyLine);
         
         loginButton.classList.add('hidden');
         completeLoginButton.classList.add('hidden');
         logoutButton.classList.remove('hidden');
         loginInstructions.style.display = 'none';
         
-        scrobblingStatus.innerHTML = `
-            <span style="color: #28a745;">🟢 Active</span> - 
-            Tracks from Poolsuite.net will be automatically scrobbled to ${username}'s Last.fm profile
-        `;
+        const activeLabel = document.createElement('span');
+        activeLabel.style.color = '#28a745';
+        activeLabel.textContent = 'Active';
+        scrobblingStatus.replaceChildren(
+            activeLabel,
+            ` - Tracks from Poolsuite.net will be scrobbled to ${username}'s Last.fm profile`
+        );
     } else {
         // User is not logged in
         loginStatus.className = 'login-status logged-out';
-        loginStatus.innerHTML = `
-            <div>❌ Not logged in</div>
-            <div class="info-text">Login with your Last.fm account to start scrobbling</div>
-        `;
+        const statusLine = document.createElement('div');
+        statusLine.textContent = 'Not logged in';
+        const hintLine = document.createElement('div');
+        hintLine.className = 'info-text';
+        hintLine.textContent = 'Log in with your Last.fm account to start scrobbling';
+        loginStatus.replaceChildren(statusLine, hintLine);
         
         loginButton.classList.remove('hidden');
         completeLoginButton.classList.add('hidden');
         logoutButton.classList.add('hidden');
         loginInstructions.style.display = 'none';
         
-        scrobblingStatus.innerHTML = `
-            <span style="color: #dc3545;">🔴 Inactive</span> - 
-            Login first to enable automatic scrobbling
-        `;
+        const inactiveLabel = document.createElement('span');
+        inactiveLabel.style.color = '#dc3545';
+        inactiveLabel.textContent = 'Inactive';
+        scrobblingStatus.replaceChildren(inactiveLabel, ' - Log in to enable scrobbling');
     }
 }
 
@@ -150,7 +161,7 @@ async function completeLogin() {
         
         if (response.success) {
             const username = response.result.username;
-            showStatus(`Successfully logged in as ${username}! 🎉`, 'success');
+            showStatus(`Successfully logged in as ${username}!`, 'success');
             
             // Reset UI state
             pendingToken = null;

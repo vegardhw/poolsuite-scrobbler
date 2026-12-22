@@ -12,11 +12,8 @@
 class PoolsuiteFmScrobbler {
   constructor() {
     // Last.fm API Configuration
-    // IMPORTANT: These are intentionally public credentials from Web Scrobbler (open-source)
-    // ✅ Safe to commit to Git, share publicly, and publish in extension stores
-    // ✅ Used by thousands of users in Web Scrobbler: https://github.com/web-scrobbler/web-scrobbler
-    // The shared secret is used only for request signing, not for authentication
-    // User authentication is handled through OAuth 2.0 flow with user-specific session keys
+    // These are Web Scrobbler's public credentials (https://github.com/web-scrobbler/web-scrobbler).
+    // The shared secret only signs requests; user auth uses per-user session keys.
     this.config = {
       apiKey: 'd9bb1870d3269646f740544d9def2c95',
       sharedSecret: '2160733a567d4a1a69a73fad54c564b2',
