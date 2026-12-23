@@ -135,7 +135,7 @@ class PoolsuiteScrobbler {
         console.log('[Poolsuite Scrobbler] H3 contains " - ", attempting to parse "Artist - Title" format...');
         const parsed = this.parsePoolsuiteTrackText(title);
         if (parsed && parsed.artist && parsed.title) {
-          console.log('[Poolsuite Scrobbler] ✅ Successfully parsed "Artist - Title" format:', parsed);
+          console.log('[Poolsuite Scrobbler] Successfully parsed "Artist - Title" format:', parsed);
           console.log('[Poolsuite Scrobbler] Using parsed data - Artist:', parsed.artist, 'Title:', parsed.title);
           return {
             title: parsed.title,
@@ -143,20 +143,20 @@ class PoolsuiteScrobbler {
             timestamp: Math.floor(Date.now() / 1000)
           };
         } else {
-          console.log('[Poolsuite Scrobbler] ❌ Parsing failed, parsed result:', parsed);
+          console.log('[Poolsuite Scrobbler] Parsing failed, parsed result:', parsed);
         }
       } else {
         console.log('[Poolsuite Scrobbler] No " - " found in H3, cannot parse "Artist - Title" format');
       }
       
       // If no " - " found or parsing failed, implement fallback strategy
-      console.log('[Poolsuite Scrobbler] 🔄 Implementing fallback strategy...');
+      console.log('[Poolsuite Scrobbler] Implementing fallback strategy...');
       
       // FALLBACK 1: Try to get Soundcloud username from H2 elements
       let fallbackArtist = this.extractSoundcloudUsername();
       
       if (fallbackArtist) {
-        console.log('[Poolsuite Scrobbler] 🎯 FALLBACK 1: Using Soundcloud username as artist:', fallbackArtist);
+        console.log('[Poolsuite Scrobbler] FALLBACK 1: Using Soundcloud username as artist:', fallbackArtist);
         return {
           title: title,
           artist: fallbackArtist,
@@ -165,7 +165,7 @@ class PoolsuiteScrobbler {
       }
       
       // FALLBACK 2: Use track title as artist (Last.fm requires non-empty artist)
-      console.log('[Poolsuite Scrobbler] 🎯 FALLBACK 2: Using title as artist to avoid Last.fm rejection');
+      console.log('[Poolsuite Scrobbler] FALLBACK 2: Using title as artist to avoid Last.fm rejection');
       return {
         title: title,
         artist: title, // Use title as artist to avoid "Unknown Artist" rejection

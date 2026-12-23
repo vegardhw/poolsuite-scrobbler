@@ -2,11 +2,11 @@
   "manifest_version": 2,
   "name": "Poolsuite Last.fm Scrobbler",
   "version": "1.0.0",
-  "description": "Automatically scrobble tracks from Poolsuite.net to your Last.fm profile. Features secure OAuth login, intelligent track detection, and real-time scrobbling.",
+  "description": "Automatically scrobble tracks from Poolsuite.net to your Last.fm profile.",
   "author": "VHW",
   "homepage_url": "https://github.com/vegardhw/poolsuite-scrobbler",
   
-  "applications": {
+  "browser_specific_settings": {
     "gecko": {
       "id": "poolsuite-scrobbler@vhw.dev"
     }
@@ -14,7 +14,6 @@
   
   "permissions": [
     "storage",
-    "tabs",
     "https://ws.audioscrobbler.com/*",
     "https://www.last.fm/*"
   ],
@@ -41,6 +40,6 @@
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
-    "96": "icons/icon-96.png"
+    "128": "icons/icon-128.png"
   }
 }
